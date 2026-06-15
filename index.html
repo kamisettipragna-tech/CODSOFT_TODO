@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List | CodSoft Internship Task 1</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📝 To-Do List Manager</h1>
+            <p>CodSoft Internship - Task 1</p>
+            <p class="folder-name">📁 CODSOFT_TODO</p>
+        </div>
+
+        <!-- Statistics Dashboard -->
+        <div class="stats-dashboard">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <h3 id="totalTasks">0</h3>
+                    <p>Total Tasks</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <h3 id="completedTasks">0</h3>
+                    <p>Completed</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <div class="stat-info">
+                    <h3 id="pendingTasks">0</h3>
+                    <p>Pending</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📈</div>
+                <div class="stat-info">
+                    <h3 id="completionRate">0%</h3>
+                    <p>Completion Rate</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Task Form -->
+        <div class="add-task-section">
+            <h2>➕ Add New Task</h2>
+            <form id="addTaskForm">
+                <input type="text" id="taskTitle" placeholder="Task title..." required>
+                <input type="text" id="taskDesc" placeholder="Description (optional)">
+                <select id="taskPriority">
+                    <option value="High">🔴 High Priority</option>
+                    <option value="Medium" selected>🟡 Medium Priority</option>
+                    <option value="Low">🟢 Low Priority</option>
+                </select>
+                <button type="submit" class="btn-add">Add Task</button>
+            </form>
+        </div>
+
+        <!-- Tasks Lists -->
+        <div class="tasks-container">
+            <!-- Pending Tasks -->
+            <div class="task-section">
+                <div class="section-header">
+                    <h2>⏳ Pending Tasks</h2>
+                    <span class="task-count" id="pendingCount">0</span>
+                </div>
+                <div id="pendingTasksList" class="tasks-list">
+                    <div class="empty-state">No pending tasks. Add a new task!</div>
+                </div>
+            </div>
+
+            <!-- Completed Tasks -->
+            <div class="task-section">
+                <div class="section-header">
+                    <h2>✅ Completed Tasks</h2>
+                    <span class="task-count" id="completedCount">0</span>
+                    <button id="clearCompletedBtn" class="btn-clear">Clear All</button>
+                </div>
+                <div id="completedTasksList" class="tasks-list">
+                    <div class="empty-state">No completed tasks yet.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✏️ Edit Task</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="editTaskForm">
+                <input type="text" id="editTitle" placeholder="Task title" required>
+                <input type="text" id="editDesc" placeholder="Description">
+                <select id="editPriority">
+                    <option value="High">🔴 High Priority</option>
+                    <option value="Medium">🟡 Medium Priority</option>
+                    <option value="Low">🟢 Low Priority</option>
+                </select>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-save">Save Changes</button>
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

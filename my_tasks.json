@@ -1,0 +1,9 @@
+[
+    {
+        "id": 1,
+        "title": "Complete CodSoft Task 1",
+        "description": "Build todo list application",
+        "priority": "High",
+        "completed": true
+    }
+]
